@@ -1,0 +1,72 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>APSRTC</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="top-header">
+
+    <div class="logo-section">
+        <img src="{% static 'images/apsrtc_logo.png'%}" class="logo">
+
+        <div>
+            <h2>ఆంధ్రప్రదేశ్ రాష్ట్ర రోడ్డు రవాణా సంస్థ</h2>
+            <p>ANDHRA PRADESH STATE ROAD TRANSPORT</p>
+        </div>
+    </div>
+
+    <div class="login-section">
+        <a href="/eticket-login/"><button>eTicket Login</button></a>
+        <a href="/atb-login/"><button>ATB/OPR Login</button></a>
+
+        <p>(24/7 Customer Support)</p>
+        <p>Customer Support: 0866 2570005/149</p>
+    </div>
+
+</div>
+
+<!-- NAVBAR -->
+<nav>
+    <a href="/">Home</a>
+    <a href="/ticket-status/">Ticket Status</a>
+    <a href="/cancel-ticket/">Cancel Ticket</a>
+    <a href="/track-service/">Track Service</a>
+    <a href="/gallery/">Gallery</a>
+    <a href="/wallet/">Wallet</a>
+    <a href="/timetable/">TimeTable/Track</a>
+    <a href="/grievances/">Grievances</a>
+    <a href="/logistics/">Logistics</a>
+</nav>
+
+<!-- MAIN SEARCH -->
+<div class="main-container">
+
+    <div class="search-box">
+
+        <h2>Search for bus tickets!</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="text" name="from_city" placeholder="From" required>
+            <input type="text" name="to_city" placeholder="To" required>
+            <input type="date" name="departure_date" required>
+
+            <button type="submit">Check Availability</button>
+        </form>
+
+    </div>
+
+    <div class="banner">
+        <img src="https://img.freepik.com/free-photo/bus-road_23-2148010562.jpg">
+    </div>
+
+</div>
+

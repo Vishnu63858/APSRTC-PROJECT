@@ -1,0 +1,170 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>APSRTC Gallery</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+    <style>
+
+        /* Gallery Grid */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        /* Card */
+        .gallery-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0px 0px 12px rgba(0,0,0,0.2);
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .gallery-card:hover {
+            transform: scale(1.03);
+        }
+
+        /* Images */
+        .gallery-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        /* Title */
+        .gallery-card h3 {
+            color: #c50000;
+            font-size: 28px;
+            padding: 15px;
+            margin: 0;
+        }
+
+        /* Description */
+        .gallery-card p {
+            font-size: 18px;
+            color: #444;
+            padding: 0 15px 20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="top-header">
+
+    <div class="logo-section">
+
+        <img src="{% static 'images/apsrtc_logo.png' %}"
+             alt="APSRTC Logo"
+             class="logo">
+
+        <div>
+            <h2>ఆంధ్రప్రదేశ్ రాష్ట్ర రోడ్డు రవాణా సంస్థ</h2>
+            <p>ANDHRA PRADESH STATE ROAD TRANSPORT</p>
+        </div>
+
+    </div>
+
+    <div class="login-section">
+
+        <a href="/eticket-login/">
+            <button>eTicket Login</button>
+        </a>
+
+        <a href="/atb-login/">
+            <button>ATB/OPR Login</button>
+        </a>
+
+        <p>(24/7 Customer Support)</p>
+        <p>Customer Support: 0866 2570005/149</p>
+
+    </div>
+
+</div>
+
+<!-- Navbar -->
+<nav>
+    <a href="/">Home</a>
+    <a href="/ticket-status/">Ticket Status</a>
+    <a href="/cancel-ticket/">Cancel Ticket</a>
+    <a href="/track-service/">Track Service</a>
+    <a href="/gallery/">Gallery</a>
+    <a href="/wallet/">Wallet</a>
+    <a href="/timetable/">TimeTable/Track</a>
+    <a href="/grievances/">Grievances</a>
+    <a href="/logistics/">Logistics</a>
+</nav>
+
+<!-- Main Content -->
+<div class="page-container">
+
+    <h1 class="page-title">
+        APSRTC Bus Gallery
+    </h1>
+
+    <div class="gallery-container">
+
+        <!-- Express -->
+        <div class="gallery-card">
+            <img src="{% static 'images/apsrtc_express.jpg' %}"
+                 alt="APSRTC Express">
+            <h3>APSRTC Express</h3>
+            <p>Comfortable travel for long distance routes.</p>
+        </div>
+
+        <!-- Super Luxury -->
+        <div class="gallery-card">
+            <img src="{% static 'images/apsrtc_super_luxury.jpg' %}"
+                 alt="Super Luxury">
+            <h3>Super Luxury</h3>
+            <p>Premium luxury bus service with comfortable seating.</p>
+        </div>
+
+        <!-- Indra -->
+        <div class="gallery-card">
+            <img src="{% static 'images/apsrtc_indra.jpg' %}"
+                 alt="Indra AC">
+            <h3>Indra AC</h3>
+            <p>Air-conditioned luxury coach for smooth journeys.</p>
+        </div>
+
+        <!-- Garuda -->
+        <div class="gallery-card">
+            <img src="{% static 'images/apsrtc_garuda.jpg' %}"
+                 alt="Garuda Service">
+            <h3>Garuda Service</h3>
+            <p>High-class Volvo style APSRTC service.</p>
+        </div>
+
+        <!-- Amaravathi -->
+        <div class="gallery-card">
+            <img src="{% static 'images/apsrtc_amaravathi.jpg' %}"
+                 alt="Amaravathi Bus">
+            <h3>Amaravathi Bus</h3>
+            <p>Luxury AC sleeper and semi-sleeper services.</p>
+        </div>
+
+        <!-- City Bus -->
+        <div class="gallery-card">
+            <img src="{% static 'images/apsrtc_city_bus.jpg' %}"
+                 alt="City Bus">
+            <h3>City Bus</h3>
+            <p>Reliable public transport within city limits.</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

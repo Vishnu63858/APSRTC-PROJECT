@@ -1,0 +1,214 @@
+{% load static %}
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>APSRTC Logistics</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background:#eef8f7;
+            overflow:hidden;
+        }
+
+        /* HEADER (from your base css assumed) */
+
+        /* MAIN AREA */
+        .main{
+            position:relative;
+            width:100%;
+            height:calc(100vh - 160px);
+        }
+
+        /* TRACK BOX */
+        .track-box{
+            width:380px;
+            margin:80px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 12px #ccc;
+            text-align:center;
+            position:relative;
+            z-index:10;
+        }
+
+        .track-box h2{
+            margin-bottom:20px;
+            color:#8e0f1a;
+        }
+
+        .track-box label{
+            display:block;
+            text-align:left;
+            font-weight:bold;
+            margin-bottom:8px;
+        }
+
+        .track-box input{
+            width:100%;
+            padding:12px;
+            margin-bottom:20px;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        .btn{
+            width:100%;
+            padding:12px;
+            background:#8e0f1a;
+            color:white;
+            border:none;
+            font-size:18px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        /* GROUND */
+        .grass{
+            position:absolute;
+            bottom:120px;
+            width:100%;
+            height:40px;
+            background:#6b7d31;
+        }
+
+        .road{
+            position:absolute;
+            bottom:0;
+            width:100%;
+            height:120px;
+            background:#1d1d30;
+        }
+
+        /* 🚍 BUS ANIMATION (REALISTIC TRAVEL) */
+        .bus{
+            position:absolute;
+            bottom:70px;          /* correct road alignment */
+            left:-450px;
+
+            width:420px;
+            height:150px;
+            background:#7f1020;
+            border-radius:20px;
+
+            animation: busMove 12s linear infinite;
+            z-index:5;
+        }
+
+        @keyframes busMove {
+            0%{
+                left:-450px;
+                transform: translateY(0);
+            }
+
+            40%{
+                transform: translateY(-2px);
+            }
+
+            100%{
+                left:110%;
+                transform: translateY(0);
+            }
+        }
+
+        /* BUS TOP */
+        .bus-top{
+            width:85%;
+            height:60px;
+            background:#2a2745;
+            margin:15px auto;
+            border-radius:10px;
+        }
+
+        /* WHEELS */
+        .wheel{
+            position:absolute;
+            bottom:-20px;
+            width:50px;
+            height:50px;
+            background:black;
+            border-radius:50%;
+            border:6px solid #aaa;
+        }
+
+        .wheel1{ left:70px; }
+        .wheel2{ right:70px; }
+
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="top-header">
+
+    <div class="logo-section">
+
+        <img src="{% static 'images/apsrtc_logo.png' %}" class="logo">
+
+        <div>
+            <h2>ఆంధ్రప్రదేశ్ రాష్ట్ర రోడ్డు రవాణా సంస్థ</h2>
+            <p>ANDHRA PRADESH STATE ROAD TRANSPORT</p>
+        </div>
+
+    </div>
+
+    <div class="login-section">
+        <a href="/eticket-login/"><button>eTicket Login</button></a>
+        <a href="/atb-login/"><button>ATB/OPR Login</button></a>
+        <p>Customer Support: 0866 2570005 / 149</p>
+    </div>
+
+</div>
+
+<!-- NAVBAR -->
+<nav>
+    <a href="/">Home</a>
+    <a href="/ticket-status/">Ticket Status</a>
+    <a href="/cancel-ticket/">Cancel Ticket</a>
+    <a href="/track-service/">Track Service</a>
+    <a href="/gallery/">Gallery</a>
+    <a href="/wallet/">Wallet</a>
+    <a href="/timetable/">TimeTable/Track</a>
+    <a href="/grievances/">Grievances</a>
+    <a href="/logistics/">Logistics</a>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- TRACK BOX -->
+    <div class="track-box">
+        <h2>Track Parcel</h2>
+
+        <label>Parcel / AWB Number</label>
+        <input type="text" placeholder="Enter tracking number">
+
+        <button class="btn">Track Parcel</button>
+    </div>
+
+    <!-- BUS -->
+    <div class="bus">
+        <div class="bus-top"></div>
+        <div class="wheel wheel1"></div>
+        <div class="wheel wheel2"></div>
+    </div>
+
+    <!-- BACKGROUND -->
+    <div class="grass"></div>
+    <div class="road"></div>
+
+</div>
+
+</body>
+</html>

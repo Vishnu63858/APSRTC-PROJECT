@@ -1,0 +1,258 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Track Ticket Status</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<div class="top-header">
+
+    <div class="logo-section">
+        <img src="{% static 'images/apsrtc_logo.png' %}"
+             alt="APSRTC Logo"
+             class="logo">
+
+        <div>
+            <h2>ఆంధ్రప్రదేశ్ రాష్ట్ర రోడ్డు రవాణా సంస్థ</h2>
+            <p>ANDHRA PRADESH STATE ROAD TRANSPORT</p>
+        </div>
+    </div>
+
+    <div class="login-section">
+        <a href="/eticket-login/">
+            <button>eTicket Login</button>
+        </a>
+
+        <a href="/atb-login/">
+            <button>ATB/OPR Login</button>
+        </a>
+
+        <p>(24/7 Customer Support)</p>
+        <p>Customer Support: 0866 2570005/149</p>
+    </div>
+
+</div>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/ticket-status/">Ticket Status</a>
+    <a href="/cancel-ticket/">Cancel Ticket</a>
+    <a href="/track-service/">Track Service</a>
+    <a href="/gallery/">Gallery</a>
+    <a href="/wallet/">Wallet</a>
+    <a href="/timetable/">TimeTable/Track</a>
+    <a href="/grievances/">Grievances</a>
+    <a href="/logistics/">Logistics</a>
+</nav>
+
+<div class="page-container">
+
+    <h3 class="page-title">
+        Track Ticket Status
+    </h3>
+
+    <div class="form-box">
+
+        <!-- Main Radio Buttons -->
+        <div class="radio-group">
+
+            <label>
+                <input type="radio" name="mainOption"
+                       onclick="showForm('ticket')"
+                       checked>
+                Ticket Enquiry
+            </label>
+
+            <label>
+                <input type="radio" name="mainOption"
+                       onclick="showForm('transaction')">
+                Transaction Status
+            </label>
+
+            <label>
+                <input type="radio" name="mainOption"
+                       onclick="showForm('service')">
+                Service Status
+            </label>
+
+        </div>
+
+        <!-- Ticket Enquiry -->
+        <div id="ticket-form">
+
+            <div class="form-row">
+                <label>Ticket No.</label>
+                <input type="text">
+
+                <label>Mobile No.</label>
+                <input type="text">
+            </div>
+
+        </div>
+
+        <!-- Transaction Status -->
+        <div id="transaction-form" style="display:none;">
+
+            <div class="radio-group">
+
+                <label>
+                    <input type="radio"
+                           name="transactionOption"
+                           onclick="transactionForm('obref')"
+                           checked>
+                    By OB Reference No
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="transactionOption"
+                           onclick="transactionForm('mobile')">
+                    By Mobile Number
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="transactionOption"
+                           onclick="transactionForm('email')">
+                    By Email Id
+                </label>
+
+            </div>
+
+            <div id="transaction-fields"></div>
+
+        </div>
+
+        <!-- Service Status -->
+        <div id="service-form" style="display:none;">
+
+            <div class="radio-group">
+
+                <label>
+                    <input type="radio"
+                           name="serviceOption"
+                           onclick="serviceForm('ticketNo')"
+                           checked>
+                    By Ticket Number
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="serviceOption"
+                           onclick="serviceForm('departure')">
+                    By Departure Date
+                </label>
+
+            </div>
+
+            <div id="service-fields"></div>
+
+        </div>
+
+        <div class="btn-group">
+            <button class="red-btn">
+                Submit
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function showForm(type) {
+
+    document.getElementById('ticket-form').style.display = 'none';
+    document.getElementById('transaction-form').style.display = 'none';
+    document.getElementById('service-form').style.display = 'none';
+
+    document.getElementById(type + '-form').style.display = 'block';
+
+    if(type === 'transaction'){
+        transactionForm('obref');
+    }
+
+    if(type === 'service'){
+        serviceForm('ticketNo');
+    }
+}
+
+function transactionForm(type){
+
+    let html = '';
+
+    if(type === 'obref'){
+        html = `
+        <div class="form-row">
+            <label>OB Reference No.</label>
+            <input type="text">
+
+            <label>Mobile No.</label>
+            <input type="text">
+        </div>`;
+    }
+
+    if(type === 'mobile'){
+        html = `
+        <div class="form-row">
+            <label>Mobile No.</label>
+            <input type="text">
+
+            <label>Booked Date</label>
+            <input type="date">
+        </div>`;
+    }
+
+    if(type === 'email'){
+        html = `
+        <div class="form-row">
+            <label>Email Id</label>
+            <input type="email">
+
+            <label>Booked Date</label>
+            <input type="date">
+        </div>`;
+    }
+
+    document.getElementById('transaction-fields').innerHTML = html;
+}
+
+function serviceForm(type){
+
+    let html = '';
+
+    if(type === 'ticketNo'){
+        html = `
+        <div class="form-row">
+            <label>Ticket Number</label>
+            <input type="text">
+        </div>`;
+    }
+
+    if(type === 'departure'){
+        html = `
+        <div class="form-row">
+            <label>Ticket Number</label>
+            <input type="text">
+
+            <label>Departure Date</label>
+            <input type="date">
+        </div>`;
+    }
+
+    document.getElementById('service-fields').innerHTML = html;
+}
+
+transactionForm('obref');
+
+</script>
+
+</body>
+</html> 

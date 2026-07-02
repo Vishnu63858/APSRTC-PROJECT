@@ -1,0 +1,101 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cancel Ticket</title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    <div class="top-header">
+
+    <div class="logo-section">
+
+    <img src="{% static 'images/apsrtc_logo.png' %}"
+         alt="APSRTC Logo"
+         class="logo">
+
+    <div>
+        <h2>ఆంధ్రప్రదేశ్ రాష్ట్ర రోడ్డు రవాణా సంస్థ</h2>
+        <p>ANDHRA PRADESH STATE ROAD TRANSPORT</p>
+    </div>
+
+</div>
+
+    <div class="login-section">
+            <a href="/eticket-login/">
+    <button>eTicket Login</button>
+</a>
+
+<a href="/atb-login/">
+    <button>ATB/OPR Login</button>
+</a>
+        <p>(24/7 Customer Support)</p>
+        <p>Customer Support: 0866 2570005/149</p>
+    </div>
+
+</div>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/ticket-status/">Ticket Status</a>
+    <a href="/cancel-ticket/">Cancel Ticket</a>
+    <a href="/track-service/">Track Service</a>
+    <a href="/gallery/">Gallery</a>
+    <a href="/wallet/">Wallet</a>
+    <a href="/timetable/">TimeTable/Track</a>
+    <a href="/grievances/">Grievances</a>
+    <a href="/logistics/">Logistics</a>
+</nav>
+
+<div class="page-container">
+
+    <h3 class="page-title">
+        Cancel Ticket
+    </h3>
+
+    <div class="form-box">
+
+        <div class="form-row">
+
+            <label>Ticket No.</label>
+            <input type="text">
+
+            <label>UID Number</label>
+            <input type="text">
+
+            <label>Mobile No.</label>
+            <input type="text">
+
+        </div>
+
+        <div class="form-row">
+
+            <label>
+                <input type="checkbox">
+                Cancel Return Journey
+            </label>
+
+        </div>
+
+        <div class="btn-group">
+
+            <button class="red-btn">
+                Search
+            </button>
+
+            <button class="red-btn">
+                Reset
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
